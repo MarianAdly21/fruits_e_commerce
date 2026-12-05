@@ -23,7 +23,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       surfaceTintColor: AppColor.transparent,
-      actionsPadding: EdgeInsetsDirectional.only(start: 16.w),
+      actionsPadding: EdgeInsetsDirectional.only(end: 16.w),
       title: Text(
         title,
         style: TextStyle(
@@ -32,11 +32,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           color: AppColor.blackFont,
         ),
       ),
+      leadingWidth: 48.w + 16.w,
       leading: Padding(
         padding: EdgeInsetsDirectional.only(
           start: 16.w,
-          bottom: 11.h,
-          top: 11.h,
         ),
         child: GestureDetector(
           onTap: onTap,

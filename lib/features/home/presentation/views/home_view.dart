@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:fruits_e_commerce/core/widgets/app_search_text_field.dart';
 import 'package:fruits_e_commerce/core/widgets/custom_bottom_nav_bar.dart.dart';
+import 'package:fruits_e_commerce/features/best_salling_fruits/presentation/views/best_salling_fruits_view.dart';
 import 'package:fruits_e_commerce/features/home/presentation/widgets/custom_home_app_bar.dart';
 import 'package:fruits_e_commerce/features/home/presentation/widgets/offer_banner_list.dart';
 import 'package:fruits_e_commerce/core/widgets/product_item.dart';
@@ -73,7 +74,12 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.pushNamed(
+                      context,
+                      BestSallingFruitsView.routeName,
+                    );
+                  },
                   child: Text(
                     "المزيد",
                     style: TextStyle(

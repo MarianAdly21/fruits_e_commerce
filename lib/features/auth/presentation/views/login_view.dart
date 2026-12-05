@@ -11,7 +11,7 @@ import 'package:fruits_e_commerce/core/widgets/app_text_form_field.dart';
 import 'package:fruits_e_commerce/features/auth/domain/repos/auth_repo.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/cubits/login_cubit/cubit/login_cubit.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/views/signup_view.dart';
-import 'package:fruits_e_commerce/features/auth/presentation/widgets/custom_app_bar.dart';
+import 'package:fruits_e_commerce/core/widgets/custom_app_bar.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/custom_progress_hud.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/rich_text_custom_widget.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/social_login_button.dart';
