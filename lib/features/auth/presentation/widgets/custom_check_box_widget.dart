@@ -24,7 +24,7 @@ class CustomCheckBoxWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             side: BorderSide(
               color: isChecked
-                  ? AppColor.transparentColor
+                  ? AppColor.transparent
                   : AppColor.buttonBorderColor,
               width: 1.5,
             ),

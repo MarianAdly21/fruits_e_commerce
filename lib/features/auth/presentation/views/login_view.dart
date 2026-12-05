@@ -15,6 +15,7 @@ import 'package:fruits_e_commerce/features/auth/presentation/widgets/custom_app_
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/custom_progress_hud.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/rich_text_custom_widget.dart';
 import 'package:fruits_e_commerce/features/auth/presentation/widgets/social_login_button.dart';
+import 'package:fruits_e_commerce/features/home/presentation/views/home_view.dart';
 import 'package:fruits_e_commerce/res/app_assets.dart';
 import 'package:fruits_e_commerce/res/app_color.dart';
 
@@ -51,7 +52,10 @@ class _LoginViewWithBlocState extends State<LoginViewWithBloc> {
         listener: (context, state) {
           if (state is LoginErrorState) {
             buildErrorBar(context, state.errorMessage);
-          } else if (state is LoginSuccessState) {}
+          } else if (state is LoginSuccessState) {
+            //Prefs.setBool(kIsLoggedIn, true);
+            Navigator.of(context).pushReplacementNamed(HomeView.routeName);
+          }
         },
         builder: (context, state) {
           return CustomProgressHud(

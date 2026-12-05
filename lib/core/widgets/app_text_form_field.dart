@@ -11,6 +11,7 @@ class AppTextFormField extends StatefulWidget {
     this.controller,
     this.validator,
     this.onSaved,
+    this.fillColor,
   });
   final String hintText;
   final bool obscureText;
@@ -18,6 +19,7 @@ class AppTextFormField extends StatefulWidget {
   final String? Function(String?)? validator;
   final TextInputType textInputType;
   final void Function(String?)? onSaved;
+  final Color? fillColor;
 
   @override
   State<AppTextFormField> createState() => _AppTextFormFieldState();
@@ -70,7 +72,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
                 )
               : null,
           filled: true,
-          fillColor: AppColor.textFieldFillColor,
+          fillColor: widget.fillColor ?? AppColor.textFieldFillColor,
           contentPadding: EdgeInsets.symmetric(
             horizontal: 20.w,
             vertical: 16.h,
