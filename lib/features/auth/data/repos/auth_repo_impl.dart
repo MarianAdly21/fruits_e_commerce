@@ -34,6 +34,7 @@ class AuthRepoImpl implements AuthRepo {
 
       var userEntity = UserEntity(name: name, email: email, userId: user.uid);
       await addUserData(user: userEntity);
+      await getUserData(uId: user.uid);
       return right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
@@ -69,6 +70,8 @@ class AuthRepoImpl implements AuthRepo {
   @override
   Future<Either<Failure, UserEntity>> signinWithGoogle() async {
     User? user;
+    bool isNewUser = false;
+
     try {
       user = await firebaseAuthServices.signInWithGoogle();
       var userEntity = UserModel.fromFirebaseUser(user);
@@ -79,23 +82,23 @@ class AuthRepoImpl implements AuthRepo {
       if (isUserExist) {
         await getUserData(uId: user.uid);
       } else {
+        isNewUser = true;
         await addUserData(user: userEntity);
       }
-      return right(UserModel.fromFirebaseUser(user));
+      return right(userEntity);
     } on CustomException catch (e) {
-      await deleteUser(user);
+      if (isNewUser) await deleteUser(user);
 
       if (e is CancelledByUserException) {
         log(
-          "from signinWithGoogleRepoImpl(CancelledByUserException) ===> ${e.toString()} ",
+          "from signinWithGoogleRepo  Impl(CancelledByUserException) ===> ${e.toString()} ",
         );
         return left(CancelledFailure(message: ''));
       } else {
         return left(ServerFailure(message: e.toString()));
       }
     } catch (e) {
-      await deleteUser(user);
-
+      if (isNewUser) await deleteUser(user);
       log("from signinWithGoogleRepoImpl ===> ${e.toString()} ");
       return left(ServerFailure(message: 'حدث خطأ، حاول مرة أخرى لاحقًا.'));
     }
@@ -104,16 +107,32 @@ class AuthRepoImpl implements AuthRepo {
   @override
   Future<Either<Failure, UserEntity>> signinWithFacebook() async {
     User? user;
+    bool isNewUser = false;
     try {
       user = await firebaseAuthServices.signInWithFacebook();
+
       var userEntity = UserModel.fromFirebaseUser(user);
-      await addUserData(user: userEntity);
-      return right(UserModel.fromFirebaseUser(user));
+
+    //  await addUserData(user: userEntity);
+      bool isUserExist = await databaseServices.checkIfDataExist(
+        documentId: user.uid,
+        path: BackendEndpoints.ifUserExist,
+      );
+      if (isUserExist) {
+        await getUserData(uId: user.uid);
+      } else {
+        isNewUser = true;
+        await addUserData(user: userEntity);
+      }
+
+      return right(userEntity);
     } on CustomException catch (e) {
-      await deleteUser(user);
+      if (isNewUser) await deleteUser(user);
+
       return left(ServerFailure(message: e.toString()));
     } catch (e) {
-      await deleteUser(user);
+      if (isNewUser) await deleteUser(user);
+
       log("from signinWithFacebookRepoImpl ===> ${e.toString()} ");
       return left(ServerFailure(message: 'حدث خطأ، حاول مرة أخرى لاحقًا.'));
     }
