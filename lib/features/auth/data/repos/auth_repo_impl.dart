@@ -1,11 +1,14 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fruits_e_commerce/constant.dart';
 import 'package:fruits_e_commerce/core/errors/exceptions.dart';
 import 'package:fruits_e_commerce/core/errors/failure.dart';
 import 'package:fruits_e_commerce/core/services/database_service.dart';
 import 'package:fruits_e_commerce/core/services/firebase_auth_services.dart';
+import 'package:fruits_e_commerce/core/services/shared_preferences_singleton.dart';
 import 'package:fruits_e_commerce/core/utils/backend_endpoints.dart';
 import 'package:fruits_e_commerce/features/auth/data/models/user_model.dart';
 import 'package:fruits_e_commerce/features/auth/domain/entities/user_entity.dart';
@@ -30,11 +33,10 @@ class AuthRepoImpl implements AuthRepo {
         password: password,
         name: name,
       );
-      // var userEntity = UserModel.fromFirebaseUser(user);
-
       var userEntity = UserEntity(name: name, email: email, userId: user.uid);
       await addUserData(user: userEntity);
       await getUserData(uId: user.uid);
+      await saveUserData(user: userEntity);
       return right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
@@ -57,6 +59,8 @@ class AuthRepoImpl implements AuthRepo {
         password: password,
       );
       var userEntity = await getUserData(uId: user.uid);
+      await saveUserData(user: userEntity);
+
       return right(userEntity);
     } on CustomException catch (e) {
       log("from signinWithEmailAndPassword ===> ${e.toString()} ");
@@ -85,6 +89,7 @@ class AuthRepoImpl implements AuthRepo {
         isNewUser = true;
         await addUserData(user: userEntity);
       }
+      await saveUserData(user: userEntity);
       return right(userEntity);
     } on CustomException catch (e) {
       if (isNewUser) await deleteUser(user);
@@ -113,7 +118,7 @@ class AuthRepoImpl implements AuthRepo {
 
       var userEntity = UserModel.fromFirebaseUser(user);
 
-    //  await addUserData(user: userEntity);
+      //  await addUserData(user: userEntity);
       bool isUserExist = await databaseServices.checkIfDataExist(
         documentId: user.uid,
         path: BackendEndpoints.ifUserExist,
@@ -142,7 +147,7 @@ class AuthRepoImpl implements AuthRepo {
   Future<dynamic> addUserData({required UserEntity user}) async {
     await databaseServices.addDate(
       path: BackendEndpoints.addUserData,
-      data: user.toMap(),
+      data: (UserModel.fromEntity(user)).toMap(),
       documentId: user.userId,
     );
   }
@@ -160,5 +165,11 @@ class AuthRepoImpl implements AuthRepo {
     if (user != null) {
       await firebaseAuthServices.deleteUser();
     }
+  }
+
+  @override
+  Future saveUserData({required UserEntity user}) async {
+    var jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
+    await Prefs.setString(kSaveUserData, jsonData);
   }
 }

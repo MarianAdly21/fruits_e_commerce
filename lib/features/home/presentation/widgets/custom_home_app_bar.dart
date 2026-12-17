@@ -5,8 +5,8 @@ import 'package:fruits_e_commerce/res/app_assets.dart';
 import 'package:fruits_e_commerce/res/app_color.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
-  const new({super.key});
-
+  const new({super.key,required this.name});
+final String name;
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -16,7 +16,7 @@ class CustomHomeAppBar extends StatelessWidget {
         fontWeight: FontWeight.w400,
         color: AppColor.smallTextColor,
       ),
-      subtitle: Text("أحمد مصطفي"),
+      subtitle: Text(name),
       subtitleTextStyle: TextStyle(
         color: AppColor.blackFont,
         fontWeight: FontWeight.w700,
