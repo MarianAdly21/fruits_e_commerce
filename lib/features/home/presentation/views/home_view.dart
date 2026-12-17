@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:fruits_e_commerce/core/helper/get_user_data.dart';
 import 'package:fruits_e_commerce/core/widgets/app_search_text_field.dart';
 import 'package:fruits_e_commerce/core/widgets/custom_bottom_nav_bar.dart.dart';
 import 'package:fruits_e_commerce/features/best_salling_fruits/presentation/views/best_salling_fruits_view.dart';
@@ -46,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
   Widget _buildBody() {
     return Column(
       children: [
-        CustomHomeAppBar(),
+        CustomHomeAppBar(name: getUserData().name),
         SizedBox(height: 16.h),
         AppSearchTextField(),
         SizedBox(height: 12.h),
@@ -113,59 +114,6 @@ class _HomeViewState extends State<HomeView> {
               },
             ),
           ),
-
-          // SliverToBoxAdapter(
-          //   child: Column(
-          //     children: [
-          //       OfferBannerList(),
-          //       //   OffersBanner(),
-          //       SizedBox(height: 12.h),
-          //       Row(
-          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //         children: [
-          //           Text(
-          //             "الأكثر مبيعًا",
-          //             style: TextStyle(
-          //               fontSize: 16,
-          //               fontWeight: FontWeight.bold,
-          //               color: AppColor.blackFont,
-          //             ),
-          //           ),
-          //           InkWell(
-          //             onTap: () {},
-          //             child: Text(
-          //               "المزيد",
-          //               style: TextStyle(
-          //                 fontSize: 13,
-          //                 fontWeight: FontWeight.w400,
-          //                 color: AppColor.smallTextColor,
-          //               ),
-          //             ),
-          //           ),
-          //         ],
-          //       ),
-          //       GridView.builder(
-          //         padding: EdgeInsets.symmetric(vertical: 8.h),
-          //         shrinkWrap: true,
-          //         physics: NeverScrollableScrollPhysics(),
-          //         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          //           crossAxisCount: 2,
-          //           mainAxisSpacing: 8.h,
-          //           crossAxisSpacing: 16.w,
-          //           childAspectRatio: 163 / 214,
-          //         ),
-          //         itemCount: 4,
-          //         itemBuilder: (context, index) {
-          //           return ProductItem(
-          //             imagePath: "assets/images/product.png",
-          //             name: "name",
-          //             price: 199,
-          //           );
-          //         },
-          //       ),
-          //     ],
-          //   ),
-          // ),
         ],
       ),
     );
